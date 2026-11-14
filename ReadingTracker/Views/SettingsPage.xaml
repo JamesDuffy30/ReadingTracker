@@ -3,11 +3,59 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ReadingTracker.Views.SettingsPage"
              Title="Settings">
-    
-    <VerticalStackLayout Padding="20" Spacing="10">
-        <Label Text="Search for books" FontSize="24" />
-        <!-- heading -->
-        <Label Text="Coming soon..." />
-        <!-- placeholder -->
-    </VerticalStackLayout>
+
+    <ScrollView>
+        <!-- lets the page scroll on small screens -->
+        <VerticalStackLayout Padding="20" Spacing="25">
+
+            <Label Text="Settings" FontSize="24" FontAttributes="Bold" />
+
+            <!-- Setting 1: Theme -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Theme" FontAttributes="Bold" />
+                
+                     <!-- SelectedIndexChanged = method to run when the user picks something -->
+                
+                <Picker x:Name="ThemePicker" SelectedIndexChanged="OnThemeChanged">
+                    <Picker.ItemsSource>
+                        <!-- the list of options shown in the dropdown -->
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>System</x:String>
+                            <x:String>Light</x:String>
+                            <x:String>Dark</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+            </VerticalStackLayout>
+
+            <!-- Setting 2: Yearly reading goal -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Yearly reading goal" FontAttributes="Bold" />
+                <HorizontalStackLayout Spacing="15">
+                    <!-- side by side -->
+                    <!-- Stepper = + and - buttons, limited between Minimum and Maximum -->
+                    <Stepper x:Name="GoalStepper"
+                             Minimum="1" Maximum="200" Increment="1"
+                             ValueChanged="OnGoalChanged" />
+                    <Label x:Name="GoalLabel" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- Setting 3: Default library sort -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Sort library by" FontAttributes="Bold" />
+                <Picker x:Name="SortPicker" SelectedIndexChanged="OnSortChanged">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Title</x:String>
+                            <x:String>Author</x:String>
+                            <x:String>Date added</x:String>
+                            <x:String>Rating</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
