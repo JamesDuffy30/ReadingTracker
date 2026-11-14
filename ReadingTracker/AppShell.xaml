@@ -1,14 +1,33 @@
 <?xml version="1.0" encoding="UTF-8" ?>
+<!-- Shell = the app's navigation frame -->
+<!-- FlyoutBehavior="Disabled" = no side menu,using tabs -->
 <Shell
     x:Class="ReadingTracker.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:ReadingTracker"
+    xmlns:views="clr-namespace:ReadingTracker.Views"
+    Shell.FlyoutBehavior="Disabled"
     Title="ReadingTracker">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+        <!-- row of tabs: bottom on Android, top on Windows -->
+
+       
+        <ShellContent Title="Search"
+                      ContentTemplate="{DataTemplate views:SearchPage}"
+                      Route="SearchPage" />
+
+        <ShellContent Title="Library"
+                      ContentTemplate="{DataTemplate views:LibraryPage}"
+                      Route="LibraryPage" />
+
+        <ShellContent Title="Stats"
+                      ContentTemplate="{DataTemplate views:StatsPage}"
+                      Route="StatsPage" />
+
+        <ShellContent Title="Settings"
+                      ContentTemplate="{DataTemplate views:SettingsPage}"
+                      Route="SettingsPage" />
+    </TabBar>
 
 </Shell>
