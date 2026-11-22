@@ -3,11 +3,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ReadingTracker.Views.LibraryPage"
              Title="Library">
-  
+
     <VerticalStackLayout Padding="20" Spacing="10">
-        <Label Text="Library" FontSize="24" />
-        <!-- heading -->
-        <Label Text="Coming soon..." />
-        <!-- placeholder -->
+        <Label Text="My library" FontSize="24" />
+        <Label x:Name="CountLabel" />
+        <!-- shows how many books are saved -->
+        <!-- TEMPORARY test button, removed later -->
+        <Button Text="Add test book" Clicked="OnAddTestBookClicked" />
     </VerticalStackLayout>
 </ContentPage>
