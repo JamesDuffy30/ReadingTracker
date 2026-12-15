@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ReadingTracker.ViewModels"
+             x:Class="ReadingTracker.Views.BookDetailPage"
+             x:DataType="viewmodels:BookDetailViewModel"
+             Title="Book details">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <!-- Book.LargeCoverUrl = the ViewModel's Book, then its LargeCoverUrl -->
+            <Image Source="{Binding Book.LargeCoverUrl}"
+                   HeightRequest="300"
+                   Aspect="AspectFit" />
+
+            <Label Text="{Binding Book.Title}"
+                   FontSize="24" FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" />
+            <Label Text="{Binding Book.AuthorText}"
+                   FontSize="18"
+                   HorizontalTextAlignment="Center" />
+            <Label Text="{Binding Book.YearText}" HorizontalTextAlignment="Center" />
+            <Label Text="{Binding Book.EditionText}" HorizontalTextAlignment="Center" />
+
+            <!-- Only one of these shows at a time -->
+            <Button Text="Add to library"
+                    Command="{Binding AddToLibraryCommand}"
+                    IsVisible="{Binding CanAdd}" />
+            <Label Text="✓ In your library"
+                   IsVisible="{Binding IsInLibrary}"
+                   TextColor="Green" FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
