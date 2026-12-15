@@ -52,4 +52,16 @@ public class BookSearchResult
         CoverId.HasValue
             ? $"https://covers.openlibrary.org/b/id/{CoverId}-M.jpg"
             : "dotnet_bot.png"; // temporary placeholder, we'll swap in a proper one later
+
+    // Bigger cover for the detail page (-L = large)
+    [JsonIgnore]
+    public string LargeCoverUrl =>
+        CoverId.HasValue
+            ? $"https://covers.openlibrary.org/b/id/{CoverId}-L.jpg"
+            : "dotnet_bot.png";
+
+    // "520 editions", or a fallback if missing
+    [JsonIgnore]
+    public string EditionText =>
+        EditionCount.HasValue ? $"{EditionCount} editions" : "Editions unknown";
 }

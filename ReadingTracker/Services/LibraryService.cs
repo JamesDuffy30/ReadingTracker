@@ -25,10 +25,12 @@ public static class LibraryService
     // True if a book with this key is already in the library
     public static bool Contains(string key) => Books.Any(b => b.Key == key);
 
-    // Adds a book and saves
+    // Adds a book and saves. 
     public static async Task<bool> AddAsync(LibraryBook book)
     {
         Books.Add(book);
-        return await SaveAsync();
+        bool saved = await SaveAsync();
+        if (!saved) Books.Remove(book); // undo
+        return saved;
     }
 }
