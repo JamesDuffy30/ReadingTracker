@@ -1,35 +1,38 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- x:DataType = this page binds to a SearchViewModel (compiled bindings) -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:ReadingTracker.Models"
+             xmlns:viewmodels="clr-namespace:ReadingTracker.ViewModels"
              x:Class="ReadingTracker.Views.SearchPage"
+             x:DataType="viewmodels:SearchViewModel"
              Title="Search">
 
-    <!-- Grid with 3 rows: Auto = as tall as its content, * = all remaining space -->
+    <!-- Auto = fit content, * = remaining space (lets the CollectionView scroll) -->
     <Grid RowDefinitions="Auto,Auto,*" Padding="20" RowSpacing="10">
 
-        <!-- Row 0: search box + button side by side -->
+        <!-- Row 0: search box + button -->
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
-            <!-- Completed = runs when the user presses Enter -->
-            <Entry x:Name="SearchEntry"
+            <!-- ReturnCommand = run the command when Enter is pressed -->
+            <Entry Text="{Binding SearchText}"
                    Placeholder="Search by title..."
                    ReturnType="Search"
-                   Completed="OnSearchClicked" />
-            <Button x:Name="SearchButton" Grid.Column="1"
-                    Text="Search" Clicked="OnSearchClicked" />
+                   ReturnCommand="{Binding SearchCommand}" />
+            <Button Grid.Column="1"
+                    Text="Search"
+                    Command="{Binding SearchCommand}" />
         </Grid>
 
-        <!-- Row 1: loading spinner + status message -->
+        <!-- Row 1: spinner + message -->
         <VerticalStackLayout Grid.Row="1" Spacing="5">
-            <ActivityIndicator x:Name="LoadingIndicator" IsRunning="False" IsVisible="False" />
-            <Label x:Name="StatusLabel" HorizontalTextAlignment="Center" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Label Text="{Binding StatusMessage}" HorizontalTextAlignment="Center" />
         </VerticalStackLayout>
 
-        <!-- Row 2: scrolling list of results -->
-        <CollectionView x:Name="ResultsView" Grid.Row="2">
-            <!-- ItemTemplate = how ONE row looks; it's repeated for every book -->
+        <!-- Row 2: results list -->
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Results}">
             <CollectionView.ItemTemplate>
-                <!-- x:DataType = each row shows a BookSearchResult -->
+                <!-- inside the template, each row binds to one BookSearchResult -->
                 <DataTemplate x:DataType="models:BookSearchResult">
                     <Grid ColumnDefinitions="60,*" ColumnSpacing="12" Padding="0,6">
                         <Image Source="{Binding CoverUrl}"
