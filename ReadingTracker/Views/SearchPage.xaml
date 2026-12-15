@@ -30,7 +30,7 @@
         </VerticalStackLayout>
 
         <!-- Row 2: results list -->
-        <CollectionView Grid.Row="2" ItemsSource="{Binding Results}">
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Results}" SelectionMode="Single" SelectionChanged="OnResultSelected">
             <CollectionView.ItemTemplate>
                 <!-- inside the template, each row binds to one BookSearchResult -->
                 <DataTemplate x:DataType="models:BookSearchResult">
