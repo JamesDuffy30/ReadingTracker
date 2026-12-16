@@ -100,6 +100,20 @@ public class LibraryViewModel : INotifyPropertyChanged
         ApplyFilters();                                       // picks up books added from Search
     }
 
+    // Removes a book 
+    public async Task RemoveBookAsync(LibraryBook book)
+    {
+        bool saved = await LibraryService.RemoveAsync(book);
+
+        if (!saved)
+        {
+            ShowAlert?.Invoke("Error", "Couldn't remove the book. Please try again.", "OK");
+            return;
+        }
+
+        ApplyFilters(); // refresh the list and count
+    }
+
     // Builds the list to show: filter by status, then search, then sort
     private void ApplyFilters()
     {

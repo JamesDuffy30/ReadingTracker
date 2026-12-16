@@ -33,7 +33,7 @@
         <CollectionView Grid.Row="3" ItemsSource="{Binding Books}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:LibraryBook">
-                    <Grid ColumnDefinitions="60,*" ColumnSpacing="12" Padding="0,6">
+                    <Grid ColumnDefinitions="60,*,Auto" ColumnSpacing="12" Padding="0,6">
                         <Image Source="{Binding CoverUrl}"
                                WidthRequest="60" HeightRequest="90"
                                Aspect="AspectFill" />
@@ -43,6 +43,10 @@
                             <Label Text="{Binding StatusText}" FontSize="12" TextColor="Gray" />
                             <Label Text="{Binding ProgressText}" FontSize="12" TextColor="Gray" />
                         </VerticalStackLayout>
+                        <Button Grid.Column= "2"
+                                Text="Remove"
+                                Clicked="OnRemoveClicked"
+                                VerticalOptions="Center"/>
                     </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
