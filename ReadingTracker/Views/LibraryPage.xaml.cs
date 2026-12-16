@@ -1,43 +1,27 @@
-using ReadingTracker.Models;
-using ReadingTracker.Services;
+using ReadingTracker.ViewModels;
 
 namespace ReadingTracker.Views;
 
 public partial class LibraryPage : ContentPage
 {
+    private readonly LibraryViewModel _viewModel = new();
+
     public LibraryPage()
     {
         InitializeComponent();
+        BindingContext = _viewModel;
+        _viewModel.ShowAlert += OnShowAlert; // subscribe to the ViewModel's alerts
     }
 
-    // Runs every time this page is shown (e.g. switching to this tab)
+    // Runs every time the tab is shown, so new books from Search and sort changes appear
     protected override async void OnAppearing()
     {
-        base.OnAppearing();                // let the normal page code run first
-        await LibraryService.LoadAsync();  // load books from file
-        UpdateCount();
+        base.OnAppearing();
+        await _viewModel.LoadAsync();
     }
 
-    // TEMPORARY: adds a fake book to test saving
-    private async void OnAddTestBookClicked(object sender, EventArgs e)
+    private async void OnShowAlert(string title, string message, string cancel)
     {
-        var book = new LibraryBook
-        {
-            Key = Guid.NewGuid().ToString(), // random unique id for the test book
-            Title = "Test Book",
-            Author = "Test Author"
-        };
-
-        bool saved = await LibraryService.AddAsync(book);
-
-        if (!saved) // ! = "not", so: if saving failed
-            await DisplayAlertAsync("Error", "Could not save your library.", "OK");
-
-        UpdateCount();
-    }
-
-    private void UpdateCount()
-    {
-        CountLabel.Text = $"Books in library: {LibraryService.Books.Count}";
+        await DisplayAlertAsync(title, message, cancel);
     }
 }
