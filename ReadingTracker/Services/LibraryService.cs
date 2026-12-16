@@ -33,4 +33,16 @@ public static class LibraryService
         if (!saved) Books.Remove(book); // undo
         return saved;
     }
+
+    // Removes a book and saves. If saving fails, puts it back so memory matches the file.
+    public static async Task<bool> RemoveAsync(LibraryBook book)
+    {
+        int index = Books.IndexOf(book);
+        if (index < 0) return true; // not in the library, nothing to do
+
+        Books.RemoveAt(index);
+        bool saved = await SaveAsync();
+        if (!saved) Books.Insert(index, book); // undo, back in the same position
+        return saved;
+    }
 }
