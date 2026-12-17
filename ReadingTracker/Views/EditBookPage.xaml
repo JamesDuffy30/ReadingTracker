@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ReadingTracker.ViewModels"
+             x:Class="ReadingTracker.Views.EditBookPage"
+             x:DataType="viewmodels:EditBookViewModel"
+             Title="Edit book">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <!-- Header: cover + title + author -->
+            <Grid ColumnDefinitions="80,*" ColumnSpacing="12">
+                <Image Source="{Binding Book.CoverUrl}"
+                       WidthRequest="80" HeightRequest="120"
+                       Aspect="AspectFill" />
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                    <Label Text="{Binding Book.Title}" FontSize="20" FontAttributes="Bold" />
+                    <Label Text="{Binding Book.Author}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Status -->
+            <Label Text="Reading status" FontAttributes="Bold" />
+            <Picker ItemsSource="{Binding StatusOptions}"
+                    SelectedIndex="{Binding StatusIndex}" />
+
+            <!-- Progress: [current] of [total] -->
+            <Label Text="Progress" FontAttributes="Bold" />
+            <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="8">
+                <Entry Placeholder="Current page"
+                       Keyboard="Numeric"
+                       Text="{Binding CurrentPageText}" />
+                <Label Grid.Column="1" Text="of" VerticalOptions="Center" />
+                <Entry Grid.Column="2"
+                       Placeholder="Total pages"
+                       Keyboard="Numeric"
+                       Text="{Binding TotalPagesText}" />
+            </Grid>
+
+            <!-- Rating -->
+            <Label Text="Your rating" FontAttributes="Bold" />
+            <Picker ItemsSource="{Binding RatingOptions}"
+                    SelectedIndex="{Binding RatingIndex}" />
+
+            <!-- Review: Editor = multi-line text box -->
+            <Label Text="Your review" FontAttributes="Bold" />
+            <Editor Text="{Binding Review}"
+                    Placeholder="What did you think?"
+                    AutoSize="TextChanges"
+                    MinimumHeightRequest="100" />
+
+            <!-- Validation / save errors -->
+            <Label Text="{Binding ErrorMessage}" TextColor="Red" />
+
+            <!-- Save / Cancel side by side -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="Save" Clicked="OnSaveClicked" />
+                <Button Grid.Column="1" Text="Cancel" Clicked="OnCancelClicked" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -3,36 +3,42 @@ using ReadingTracker.ViewModels;
 
 namespace ReadingTracker.Views;
 
-// Receives the value sent with key "Book" into the Book property below
+// Receives the book sent with key "Book"
 [QueryProperty(nameof(Book), "Book")]
-public partial class BookDetailPage : ContentPage
+public partial class EditBookPage : ContentPage
 {
-    private readonly BookDetailViewModel _viewModel = new();
-    private bool _loaded; // only load once
+    private readonly EditBookViewModel _viewModel = new();
+    private bool _loaded;
 
-    // Set by Shell AFTER the constructor, BEFORE the page appears
-    public BookSearchResult? Book { get; set; }
+    // Set by Shell after the constructor, before the page appears
+    public LibraryBook? Book { get; set; }
 
-    public BookDetailPage()
+    public EditBookPage()
     {
         InitializeComponent();
         BindingContext = _viewModel;
-        _viewModel.ShowAlert += OnShowAlert; // subscribe to the ViewModel's event
     }
 
-    // Book has arrived by now, so pass it to the ViewModel
-    protected override async void OnAppearing()
+    protected override void OnAppearing()
     {
         base.OnAppearing();
         if (_loaded || Book == null) return;
 
-        await _viewModel.LoadAsync(Book);
+        _viewModel.Load(Book); // fill the controls
         _loaded = true;
     }
 
-    // Runs when the ViewModel raises ShowAlert
-    private async void OnShowAlert(string title, string message, string cancel)
+    // Save: only go back if it worked; otherwise ErrorMessage shows why
+    private async void OnSaveClicked(object sender, EventArgs e)
     {
-        await DisplayAlertAsync(title, message, cancel);
+        bool saved = await _viewModel.SaveAsync();
+        if (saved)
+            await Shell.Current.GoToAsync(".."); // back to the Library
+    }
+
+    // Cancel: just leave. Nothing was changed because we only edit a copy.
+    private async void OnCancelClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("..");
     }
 }
