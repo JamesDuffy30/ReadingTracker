@@ -45,4 +45,17 @@ public static class LibraryService
         if (!saved) Books.Insert(index, book); // undo, back in the same position
         return saved;
     }
+
+    // Swaps a book for an updated version in the same position, then saves.
+    // If saving fails, puts the old one back.
+    public static async Task<bool> ReplaceAsync(LibraryBook oldBook, LibraryBook newBook)
+    {
+        int index = Books.IndexOf(oldBook);
+        if (index < 0) return false; // not found
+
+        Books[index] = newBook;
+        bool saved = await SaveAsync();
+        if (!saved) Books[index] = oldBook; // undo
+        return saved;
+    }
 }

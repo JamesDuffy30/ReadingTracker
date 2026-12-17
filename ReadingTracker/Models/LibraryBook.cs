@@ -54,4 +54,7 @@ public class LibraryBook
         TotalPages.HasValue && TotalPages > 0
             ? $"Page {CurrentPage} of {TotalPages}"
             : CurrentPage > 0 ? $"Page {CurrentPage}" : "";
+
+    // Makes a separate copy of this book (so we can edit the copy, not the original)
+    public LibraryBook Clone() => (LibraryBook)MemberwiseClone();
 }
