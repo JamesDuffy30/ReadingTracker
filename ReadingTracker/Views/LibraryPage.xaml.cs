@@ -26,6 +26,18 @@ public partial class LibraryPage : ContentPage
         await DisplayAlertAsync(title, message, cancel);
     }
 
+    // Tap a book -> open the edit page with that book
+    private async void OnBookSelected(object sender, SelectionChangedEventArgs e)
+    {
+        if (e.CurrentSelection.FirstOrDefault() is not LibraryBook book) return;
+
+        var parameters = new Dictionary<string, object> { { "Book", book } };
+        await Shell.Current.GoToAsync(nameof(EditBookPage), parameters);
+
+        ((CollectionView)sender).SelectedItem = null; // clear so it can be tapped again
+    }
+
+
     // Runs when a book's Remove button is clicked
     private async void OnRemoveClicked(object sender, EventArgs e)
     {

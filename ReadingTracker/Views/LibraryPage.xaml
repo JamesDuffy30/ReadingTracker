@@ -30,7 +30,7 @@
         <Label Grid.Row="2" Text="{Binding InfoText}" HorizontalTextAlignment="Center" />
 
         <!-- Row 3: the books -->
-        <CollectionView Grid.Row="3" ItemsSource="{Binding Books}">
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Books}" SelectionMode="Single" SelectionChanged="OnBookSelected">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:LibraryBook">
                     <Grid ColumnDefinitions="60,*,Auto" ColumnSpacing="12" Padding="0,6">
