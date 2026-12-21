@@ -1,13 +1,71 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ReadingTracker.Models"
+             xmlns:viewmodels="clr-namespace:ReadingTracker.ViewModels"
              x:Class="ReadingTracker.Views.StatsPage"
+             x:DataType="viewmodels:StatsViewModel"
              Title="Stats">
-   
-    <VerticalStackLayout Padding="20" Spacing="10">
-        <Label Text="Reading stats" FontSize="24" />
-        <!-- heading -->
-        <Label Text="Coming soon..." />
-        <!-- placeholder -->
-    </VerticalStackLayout>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Reading challenge card -->
+            <Border Padding="15" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding ChallengeTitle}" FontSize="20" FontAttributes="Bold" />
+                    <Label Text="{Binding ChallengeText}" FontSize="16" />
+                    <ProgressBar Progress="{Binding ChallengeProgress}" />
+                    <Label Text="{Binding ChallengeMessage}" />
+                    <Label Text="Change your goal in Settings" FontSize="12" TextColor="Gray" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Books per month: a bar for each month -->
+            <Border Padding="15" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Books completed this year" FontSize="18" FontAttributes="Bold" />
+                    <!-- BindableLayout = repeat a template for each item (good for small fixed lists) -->
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding MonthlyStats}" Spacing="4">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:MonthStat">
+                                <Grid ColumnDefinitions="45,*,30" ColumnSpacing="8">
+                                    <Label Text="{Binding Month}" VerticalOptions="Center" />
+                                    <ProgressBar Grid.Column="1" Progress="{Binding Fraction}" VerticalOptions="Center" />
+                                    <Label Grid.Column="2" Text="{Binding Count}"
+                                           HorizontalTextAlignment="End" VerticalOptions="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Overview -->
+            <Border Padding="15" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Overview" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="{Binding OverviewText}" />
+                    <Label Text="{Binding PagesReadText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Average rating -->
+            <Border Padding="15" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Average rating" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="{Binding AverageRatingText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Top authors -->
+            <Border Padding="15" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Most-read authors" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="{Binding TopAuthorsText}" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
