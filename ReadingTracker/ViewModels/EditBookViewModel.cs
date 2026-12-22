@@ -23,6 +23,8 @@ public class EditBookViewModel : INotifyPropertyChanged
     private int _ratingIndex;
     private string _review = "";
     private string _errorMessage = "";
+    private string? _newCoverFile;     // file name of a newly picked cover (not saved yet)
+    private ImageSource? _coverPreview;
 
     // Picker options. Order matches the ReadingStatus enum (0, 1, 2)
     public List<string> StatusOptions { get; } = new()
@@ -41,6 +43,13 @@ public class EditBookViewModel : INotifyPropertyChanged
     {
         get => _book;
         set { _book = value; OnPropertyChanged(); }
+    }
+
+    // The cover shown on this page (changes straight away when a new image is picked)
+    public ImageSource? CoverPreview
+    {
+        get => _coverPreview;
+        set { _coverPreview = value; OnPropertyChanged(); }
     }
 
     public int StatusIndex
@@ -86,12 +95,22 @@ public class EditBookViewModel : INotifyPropertyChanged
     {
         _original = book;
         Book = book;
+        CoverPreview = book.CoverSource;
+        _newCoverFile = null;
         StatusIndex = (int)book.Status; // enum -> 0, 1 or 2
         CurrentPageText = book.CurrentPage > 0 ? book.CurrentPage.ToString() : "";
         TotalPagesText = book.TotalPages?.ToString() ?? "";
         RatingIndex = book.Rating ?? 0; // null (not rated) -> 0
         Review = book.Review;
         ErrorMessage = "";
+    }
+
+    // Called by the page after it has copied the picked image into app storage
+    public void SetNewCover(string fileName)
+    {
+        _newCoverFile = fileName;
+        string path = Path.Combine(FileSystem.AppDataDirectory, fileName);
+        CoverPreview = ImageSource.FromStream(() => File.OpenRead(path)); // preview it now
     }
 
     // Checks the input, then saves. Returns true if saved (so the page can go back).
@@ -136,6 +155,8 @@ public class EditBookViewModel : INotifyPropertyChanged
         updated.TotalPages = totalPages;
         updated.Rating = RatingIndex == 0 ? null : RatingIndex;
         updated.Review = (Review ?? "").Trim();
+
+        if (_newCoverFile != null) updated.CustomCoverPath = _newCoverFile; // only changes if one was picked
 
         if (updated.Status == ReadingStatus.Completed)
         {

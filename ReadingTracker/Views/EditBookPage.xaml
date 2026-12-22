@@ -9,14 +9,17 @@
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="12">
 
-            <!-- Header: cover + title + author -->
+            <!-- Header: cover + title + author + choose image -->
             <Grid ColumnDefinitions="80,*" ColumnSpacing="12">
-                <Image Source="{Binding Book.CoverUrl}"
+                <Image Source="{Binding CoverPreview}"
                        WidthRequest="80" HeightRequest="120"
                        Aspect="AspectFill" />
                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
                     <Label Text="{Binding Book.Title}" FontSize="20" FontAttributes="Bold" />
                     <Label Text="{Binding Book.Author}" />
+                    <Button Text="Choose cover image"
+                            Clicked="OnChooseCoverClicked"
+                            HorizontalOptions="Start" />
                 </VerticalStackLayout>
             </Grid>
 

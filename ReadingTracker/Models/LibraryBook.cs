@@ -32,12 +32,25 @@ public class LibraryBook
 
     // --- Helpers for showing on screen
 
-    // Cover image web address, or placeholder if no cover
+    // The image to show: custom cover if set and the file exists, else Open Library cover, else placeholder
     [JsonIgnore]
-    public string CoverUrl =>
-        CoverId.HasValue
-            ? $"https://covers.openlibrary.org/b/id/{CoverId}-M.jpg"
-            : "dotnet_bot.png";
+    public ImageSource CoverSource
+    {
+        get
+        {
+            if (!string.IsNullOrEmpty(CustomCoverPath))
+            {
+                // CustomCoverPath stores just the file name; rebuild the full path (Week 10 notes)
+                string path = Path.Combine(FileSystem.AppDataDirectory, CustomCoverPath);
+                if (File.Exists(path))
+                    return ImageSource.FromStream(() => File.OpenRead(path));
+            }
+
+            return CoverId.HasValue
+                ? ImageSource.FromUri(new Uri($"https://covers.openlibrary.org/b/id/{CoverId}-M.jpg"))
+                : ImageSource.FromFile("dotnet_bot.png");
+        }
+    }
 
     // Readable status for the screen
     [JsonIgnore]
