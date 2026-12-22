@@ -8,7 +8,7 @@
              Title="Stats">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="15">
+        <VerticalStackLayout x:Name="StatsLayout" Padding="20" Spacing="15">
 
             <!-- Reading challenge card -->
             <Border Padding="15" StrokeShape="RoundRectangle 10">

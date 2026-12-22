@@ -16,6 +16,15 @@ public partial class StatsPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+
+        StatsLayout.Opacity = 0;          // start invisible...
+        StatsLayout.TranslationY = 30;    // 30 pixels lower
+
         await _viewModel.LoadAsync();
+
+        // fade in and slide up at the same time
+        await Task.WhenAll(
+            StatsLayout.FadeToAsync(1, 400),
+            StatsLayout.TranslateToAsync(0, 0, 400, Easing.CubicOut));
     }
 }

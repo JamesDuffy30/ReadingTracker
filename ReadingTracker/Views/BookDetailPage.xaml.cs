@@ -20,14 +20,16 @@ public partial class BookDetailPage : ContentPage
         _viewModel.ShowAlert += OnShowAlert; // subscribe to the ViewModel's event
     }
 
-    // Book has arrived by now, so pass it to the ViewModel
+    //Animation
     protected override async void OnAppearing()
     {
         base.OnAppearing();
         if (_loaded || Book == null) return;
 
+        DetailLayout.Opacity = 0;                 // start invisible
         await _viewModel.LoadAsync(Book);
         _loaded = true;
+        await DetailLayout.FadeToAsync(1, 400);   // fade in over 400ms
     }
 
     // Runs when the ViewModel raises ShowAlert

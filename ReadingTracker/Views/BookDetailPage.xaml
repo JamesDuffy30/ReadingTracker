@@ -7,7 +7,7 @@
              Title="Book details">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="12">
+        <VerticalStackLayout  x:Name="DetailLayout" Padding="20" Spacing="12">
 
             <!-- Book.LargeCoverUrl = the ViewModel's Book, then its LargeCoverUrl -->
             <Image Source="{Binding Book.LargeCoverUrl}"
